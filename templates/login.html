@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Sign in | BIO-01{% endblock %}
+{% block content %}
+<section class="auth-card reveal">
+  <div class="eyebrow">RESEARCHER ACCESS</div><h1>Welcome back</h1>
+  <p>Sign in to continue to your research dashboard.</p>
+  <form method="POST">
+    {{ form.hidden_tag() }}
+    <label>{{ form.email.label }}{{ form.email(class="field", placeholder="you@example.com") }}</label>
+    {% for e in form.email.errors %}<small class="error">{{ e }}</small>{% endfor %}
+    <label>{{ form.password.label }}{{ form.password(class="field", placeholder="Your password") }}</label>
+    {% for e in form.password.errors %}<small class="error">{{ e }}</small>{% endfor %}
+    {{ form.submit(class="button full") }}
+  </form>
+  <p class="muted">No account yet? <a href="{{ url_for('register') }}">Create one</a></p>
+</section>
+{% endblock %}

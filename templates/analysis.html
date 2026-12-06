@@ -1,0 +1,58 @@
+
+{% extends "base.html" %}
+
+{% block title %}Analysis Details | BIO-01{% endblock %}
+
+{% block content %}
+
+<div class="page-heading">
+    <div class="eyebrow">BIO-01 · DATA EXPLORER</div>
+    <h1>Session Analysis</h1>
+    <p>
+        Participant-level heart rate recovery results
+        from the verified dataset.
+    </p>
+</div>
+
+<section class="card">
+
+    <h2>Session Summary</h2>
+
+    <p>
+        Total verified sessions:
+        <strong>{{ result.stats.sessions }}</strong>
+    </p>
+
+    <div class="table-wrap">
+
+        <table>
+
+            <thead>
+                <tr>
+                    {% for key in result.groups[0].keys() %}
+                    <th>{{ key }}</th>
+                    {% endfor %}
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for row in result.groups %}
+
+                <tr>
+                    {% for value in row.values() %}
+                    <td>{{ value }}</td>
+                    {% endfor %}
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+{% endblock %}

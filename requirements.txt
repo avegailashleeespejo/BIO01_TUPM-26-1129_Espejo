@@ -1,0 +1,11 @@
+Flask
+Flask-WTF
+Flask-SQLAlchemy
+Flask-Login
+email-validator
+pandas
+numpy
+matplotlib
+plotly
+scipy
+python-dotenv

@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="auth-card reveal success-card"><div class="success-mark">✓</div><h1>You are signed out</h1>
+<p>Your session has ended successfully.</p><a class="button full" href="{{ url_for('login') }}">Return to sign in</a></section>
+{% endblock %}

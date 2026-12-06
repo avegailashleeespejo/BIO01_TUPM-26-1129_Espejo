@@ -1,0 +1,14 @@
+BIO-01: HEART RATE RECOVERY
+STEP 5: STATISTICAL ANALYSIS
+=======================================================
+Total measurements: 210
+Total sessions: 21
+Mean heart rate: 137.962 BPM
+Median heart rate: 130.000 BPM
+Heart rate standard deviation: 26.917
+Mean session HR decrease: 6.619 BPM
+Mean percentage decrease: 4.672%
+Paired t-test p-value: 0.00008
+Potential HR outliers: 0
+=======================================================
+END OF STATISTICAL REPORT

@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="auth-card reveal"><div class="eyebrow">END SESSION</div><h1>Sign out?</h1>
+<p>Your account session will end and protected research pages will require you to sign in again.</p>
+<form method="POST" action="{{ url_for('logout') }}">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<button class="button full" type="submit">Confirm sign out</button>
+</form></section>
+{% endblock %}

@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <div class="eyebrow">PILLAR 9 · BIOMEDICAL AND WEARABLE SYSTEMS</div>
+  <h1>Understanding <span>Heart Rate Recovery</span></h1>
+  <p>A data analytics application for exploring recorded heart-rate changes during recovery after physical activity.</p>
+  <div class="actions">
+    <a class="button" href="{{ url_for('register') }}">Get started</a>
+    <a class="button secondary" href="{{ url_for('about') }}">Explore the project</a>
+  </div>
+  <div class="pulse-line"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+</section>
+<section class="cards">
+  <article class="card"><h3>Data processing</h3><p>Load, filter, standardize, and clean the approved dataset.</p></article>
+  <article class="card"><h3>Statistical analysis</h3><p>Summarize heart-rate values, variability, outliers, and associations.</p></article>
+  <article class="card"><h3>Visual exploration</h3><p>View static graphs and interactive data animations.</p></article>
+</section>
+{% endblock %}

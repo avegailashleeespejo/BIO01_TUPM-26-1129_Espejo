@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Create account | BIO-01{% endblock %}
+{% block content %}
+<section class="auth-card reveal">
+  <div class="eyebrow">JOIN THE RESEARCH DASHBOARD</div><h1>Create account</h1>
+  <p>Register to access the protected research results.</p>
+  <form method="POST">
+    {{ form.hidden_tag() }}
+    <label>{{ form.email.label }}{{ form.email(class="field", placeholder="you@example.com") }}</label>
+    {% for e in form.email.errors %}<small class="error">{{ e }}</small>{% endfor %}
+    <label>{{ form.password.label }}{{ form.password(class="field", placeholder="At least 8 characters") }}</label>
+    {% for e in form.password.errors %}<small class="error">{{ e }}</small>{% endfor %}
+    <label>{{ form.confirm_password.label }}{{ form.confirm_password(class="field", placeholder="Repeat password") }}</label>
+    {% for e in form.confirm_password.errors %}<small class="error">{{ e }}</small>{% endfor %}
+    {{ form.submit(class="button full") }}
+  </form>
+  <p class="muted">Already registered? <a href="{{ url_for('login') }}">Sign in</a></p>
+</section>
+{% endblock %}

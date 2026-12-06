@@ -1,0 +1,254 @@
+
+{% extends "base.html" %}
+
+{% block title %}Research Dashboard | BIO-01{% endblock %}
+
+{% block content %}
+
+<div class="page-heading">
+    <div class="eyebrow">BIO-01 · RESEARCH DASHBOARD</div>
+    <h1>Heart Rate Recovery Analytics</h1>
+    <p>
+        Statistical analysis and visualization of the
+        completed heart rate recovery dataset.
+    </p>
+</div>
+
+{% if error %}
+
+<div class="flash warning">
+    <strong>Analysis is not ready:</strong> {{ error }}
+</div>
+
+{% else %}
+
+<!-- SUMMARY CARDS -->
+<div class="stats-grid">
+
+    <div class="stat">
+        <span>Total Measurements</span>
+        <strong>{{ result.stats.count }}</strong>
+    </div>
+
+    <div class="stat">
+        <span>Total Sessions</span>
+        <strong>{{ result.stats.sessions }}</strong>
+    </div>
+
+    <div class="stat">
+        <span>Mean Heart Rate</span>
+        <strong>
+            {{ "%.3f"|format(result.stats.mean) }}
+            <small>BPM</small>
+        </strong>
+    </div>
+
+    <div class="stat">
+        <span>Mean HR Decrease</span>
+        <strong>
+            {{ "%.3f"|format(result.stats.mean_recovery) }}
+            <small>BPM</small>
+        </strong>
+    </div>
+
+</div>
+
+
+<!-- STATISTICAL SUMMARY -->
+<section class="card">
+
+    <h2>Statistical Summary</h2>
+
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Statistical Measure</th>
+                    <th>Result</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr>
+                    <td>Total Measurements</td>
+                    <td>{{ result.stats.count }}</td>
+                </tr>
+
+                <tr>
+                    <td>Total Sessions</td>
+                    <td>{{ result.stats.sessions }}</td>
+                </tr>
+
+                <tr>
+                    <td>Mean Heart Rate</td>
+                    <td>{{ "%.3f"|format(result.stats.mean) }} BPM</td>
+                </tr>
+
+                <tr>
+                    <td>Median Heart Rate</td>
+                    <td>{{ "%.3f"|format(result.stats.median) }} BPM</td>
+                </tr>
+
+                <tr>
+                    <td>Heart Rate Standard Deviation</td>
+                    <td>{{ "%.3f"|format(result.stats.std) }}</td>
+                </tr>
+
+                <tr>
+                    <td>Mean Session HR Decrease</td>
+                    <td>{{ "%.3f"|format(result.stats.mean_recovery) }} BPM</td>
+                </tr>
+
+                <tr>
+                    <td>Mean Percentage Decrease</td>
+                    <td>{{ "%.3f"|format(result.stats.mean_percentage_decrease) }}%</td>
+                </tr>
+
+                <tr>
+                    <td>Paired t-test p-value</td>
+                    <td>{{ result.stats.p_value }}</td>
+                </tr>
+
+                <tr>
+                    <td>Potential HR Outliers</td>
+                    <td>{{ result.stats.outlier_count }}</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+</section>
+
+
+<!-- GRAPHS -->
+<section class="card">
+
+    <h2>Data Visualizations</h2>
+
+    <p>
+        Graphical representations of the heart rate recovery
+        measurements and participant results.
+    </p>
+
+    <div class="chart-grid">
+
+        {% for graph in result.visualizations.graphs %}
+
+        <figure>
+            <img
+                src="{{ url_for(
+                    'protected_output',
+                    filename='graphs/' + graph
+                ) }}"
+                alt="{{ graph }}"
+                style="width: 100%; height: auto;"
+            >
+
+            <figcaption>{{ graph }}</figcaption>
+        </figure>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+
+<!-- ANIMATIONS -->
+<section class="card">
+
+    <h2>Animated Visualizations</h2>
+
+    <p>
+        Animated representations of heart rate recovery
+        progression and participant comparisons.
+    </p>
+
+    <div class="chart-grid">
+
+        {% for animation in result.visualizations.animations %}
+
+        <figure>
+            <img
+                src="{{ url_for(
+                    'protected_output',
+                    filename='animations/' + animation
+                ) }}"
+                alt="{{ animation }}"
+                style="width: 100%; height: auto;"
+            >
+
+            <figcaption>{{ animation }}</figcaption>
+        </figure>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+
+<!-- STATISTICAL REPORT -->
+<section class="card">
+
+    <h2>Step 5: Statistical Analysis Report</h2>
+
+    {% if result.report %}
+
+    <pre style="white-space: pre-wrap;">{{ result.report }}</pre>
+
+    {% else %}
+
+    <p>
+        Statistical report file was not found.
+        The summary statistics above are still available.
+    </p>
+
+    {% endif %}
+
+</section>
+
+
+<!-- CLEANED DATA PREVIEW -->
+<section class="card">
+
+    <h2>Cleaned Dataset Preview</h2>
+
+    <p>First 10 observations from the verified recovery dataset.</p>
+
+    <div class="table-wrap">
+
+        <table>
+
+            <thead>
+                <tr>
+                    {% for key in result.preview[0].keys() %}
+                    <th>{{ key }}</th>
+                    {% endfor %}
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for row in result.preview %}
+
+                <tr>
+                    {% for value in row.values() %}
+                    <td>{{ value }}</td>
+                    {% endfor %}
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+{% endif %}
+
+{% endblock %}
+
